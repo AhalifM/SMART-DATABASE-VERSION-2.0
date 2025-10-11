@@ -18,7 +18,7 @@ import { db } from '../database/firebase.js';
 import { COLLECTIONS, addStandardFields, createEnvFilter, normalizeNoKP as normalizeNoKPUtil, getEnvironment } from '../database/collections.js';
 import { validateKIR, validate } from '../../lib/validators.js';
 import { PasanganService } from './PasanganService.js';
-import { normalizeFieldNames, mapCiptaToProfile } from '../../lib/fieldMapper.js';
+import { normalizeFieldNames, mapCiptaToProfile } from '../../lib/fieldMapper2.js';
 
 export class KIRService {
   // Create a new KIR record (CREATE-ONCE with validation)

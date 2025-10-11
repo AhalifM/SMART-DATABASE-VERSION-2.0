@@ -1,5 +1,6 @@
 /* Import other CSS files */
 @import './styles/air.css';
+@import './pages/admin/styles/AdminStyles.css';
 
 /* Reset and base styles */
 * {
