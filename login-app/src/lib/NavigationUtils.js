@@ -142,4 +142,28 @@ export function setupNavigationListeners(onLogout) {
   if (sidebarNav) {
     sidebarNav.addEventListener('click', handleSidebarNavigation);
   }
+  
+  // Add mobile menu toggle functionality
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const sidebar = document.querySelector('.sidebar');
+  
+  if (mobileMenuToggle && sidebar) {
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('mobile-open');
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!sidebar.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+    
+    // Close mobile menu when navigating
+    sidebar.addEventListener('click', (event) => {
+      if (event.target.classList.contains('nav-item')) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+  }
 }
