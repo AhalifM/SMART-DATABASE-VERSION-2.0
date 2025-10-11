@@ -5,7 +5,6 @@ import {
   getDoc, 
   collection, 
   getDocs, 
-  addDoc, 
   updateDoc, 
   deleteDoc,
   query,

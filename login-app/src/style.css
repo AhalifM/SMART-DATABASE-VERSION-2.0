@@ -8,6 +8,11 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
@@ -18,6 +23,19 @@ body {
   color: #1e293b;
   font-size: 14px;
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Improved responsive typography */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    font-size: 13px;
+    padding: 0.5rem;
+  }
 }
 
 /* Override background for KIR profile page */
@@ -856,6 +874,60 @@ body.kir-profile-active #app {
   width: 100%;
   max-width: 450px;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Enhanced responsive design for login card */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 24px;
+    margin: 10px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+  
+  .login-header h1 {
+    font-size: 2rem;
+  }
+  
+  .login-header p {
+    font-size: 1rem;
+  }
+  
+  .tab-btn {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  
+  .auth-toggle-btn {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+  }
+  
+  .login-card {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  .login-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .tab-btn {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  
+  .tab-icon {
+    font-size: 1rem;
+  }
 }
 
 /* Authentication Toggle */
@@ -984,6 +1056,7 @@ body.kir-profile-active #app {
   font-size: 1rem;
   transition: all 0.3s ease;
   background: #fff;
+  font-family: inherit;
 }
 
 .form-group input:focus,
@@ -991,6 +1064,57 @@ body.kir-profile-active #app {
   outline: none;
   border-color: #667eea;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  transform: translateY(-1px);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #cbd5e0;
+}
+
+.form-group input:invalid {
+  border-color: #e53e3e;
+}
+
+.form-group input:invalid:focus {
+  border-color: #e53e3e;
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+}
+
+/* Enhanced button styles */
+.auth-btn,
+.google-btn,
+.demo-btn {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-btn::before,
+.google-btn::before,
+.demo-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.auth-btn:hover::before,
+.google-btn:hover::before,
+.demo-btn:hover::before {
+  left: 100%;
+}
+
+.auth-btn:focus,
+.google-btn:focus,
+.demo-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
 }
 
 .form-group input::placeholder {
@@ -1053,6 +1177,7 @@ body.kir-profile-active #app {
   margin-top: 15px;
   font-size: 0.9rem;
   border: 1px solid #feb2b2;
+  animation: slideIn 0.3s ease;
 }
 
 .success-message {
@@ -1063,6 +1188,65 @@ body.kir-profile-active #app {
   margin-top: 15px;
   font-size: 0.9rem;
   border: 1px solid #9ae6b4;
+  animation: slideIn 0.3s ease;
+}
+
+/* Loading states */
+.loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Improved focus indicators */
+.nav-item:focus,
+.tab-btn:focus,
+.auth-toggle-btn:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Better accessibility for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Google Sign-In Button */
@@ -1538,6 +1722,130 @@ body.kir-profile-active #app {
   padding: 2rem;
   background: #f8fafc;
   min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Mobile menu toggle button */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1001;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: #334155;
+  transform: scale(1.05);
+}
+
+/* Enhanced responsive design for dashboard */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+  }
+  
+  .main-content {
+    margin-left: 260px;
+    padding: 1.5rem;
+  }
+  
+  .content-header {
+    padding: 2rem;
+  }
+  
+  .content-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    width: 280px;
+  }
+  
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+    padding-top: 4rem;
+  }
+  
+  .content-header {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .content-title {
+    font-size: 1.75rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    margin: 0.75rem 0;
+    padding: 1.5rem;
+  }
+  
+  .nav-item {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9rem;
+  }
+  
+  .sidebar-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.75rem;
+    padding-top: 3.5rem;
+  }
+  
+  .content-header {
+    padding: 1.25rem;
+    border-radius: 12px;
+  }
+  
+  .content-title {
+    font-size: 1.5rem;
+  }
+  
+  .stat-card {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+  
+  .sidebar {
+    width: 100%;
+  }
+  
+  .nav-item {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
 }
 
 .content-header {
