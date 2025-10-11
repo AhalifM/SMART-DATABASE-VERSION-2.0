@@ -748,9 +748,9 @@ export class KIRProfile {
     console.log('=== End Pendidikan Debug ===');
     
     // Use correct field names with fallbacks
-    const tahapPendidikan = data.tahap_pendidikan || data.tahap || '';
-    const namaSekolah = data.nama_sekolah || data.institusi || '';
-    const bidangPengajian = data.bidang_pengajian || data.bidang || '';
+    const tahapPendidikan = data.tahap_pendidikan || '';
+    const namaSekolah = data.nama_sekolah || '';
+    const bidangPengajian = data.bidang_pengajian || '';
     const tahunTamat = data.tahun_tamat || '';
     
     return `
@@ -761,7 +761,7 @@ export class KIRProfile {
           <div class="form-grid">
             <div class="form-group">
               <label for="tahap_pendidikan">Tahap Pendidikan</label>
-              <select id="tahap_pendidikan" name="tahap_pendidikan">
+        <select id="tahap_pendidikan" name="tahap_pendidikan">
                 <option value="">Pilih Tahap</option>
                 <option value="Tidak Bersekolah" ${tahapPendidikan === 'Tidak Bersekolah' ? 'selected' : ''}>Tidak Bersekolah</option>
                 <option value="Sekolah Rendah" ${tahapPendidikan === 'Sekolah Rendah' ? 'selected' : ''}>Sekolah Rendah</option>
@@ -776,7 +776,7 @@ export class KIRProfile {
             
             <div class="form-group">
               <label for="nama_sekolah">Nama Sekolah/Institusi</label>
-              <input type="text" id="nama_sekolah" name="nama_sekolah" value="${namaSekolah}">
+        <input type="text" id="nama_sekolah" name="nama_sekolah" value="${namaSekolah}">
             </div>
             
             <div class="form-group">
@@ -786,7 +786,7 @@ export class KIRProfile {
             
             <div class="form-group">
               <label for="bidang_pengajian">Bidang Pengajian</label>
-              <input type="text" id="bidang_pengajian" name="bidang_pengajian" value="${bidangPengajian}">
+        <input type="text" id="bidang_pengajian" name="bidang_pengajian" value="${bidangPengajian}">
             </div>
           </div>
         </div>
@@ -808,12 +808,12 @@ export class KIRProfile {
     console.log('=== End Pekerjaan Debug ===');
     
     // Use correct field names with fallbacks
-    const statusPekerjaan = data.status_pekerjaan || data.status || '';
-    const jenisPekerjaan = data.jenis_pekerjaan || data.jenis || '';
-    const namaMajikan = data.nama_majikan || data.majikan || '';
-    const gajiBulanan = data.gaji_bulanan || data.pendapatan_bulanan || '';
-    const alamatKerja = data.alamat_kerja || data.lokasi || '';
-    const pengalamanKerja = data.pengalaman_kerja || data.pengalaman || '';
+    const statusPekerjaan = data.status_pekerjaan || '';
+    const jenisPekerjaan = data.jenis_pekerjaan || '';
+    const namaMajikan = data.nama_majikan || '';
+    const gajiBulanan = data.gaji_bulanan || '';
+    const alamatKerja = data.alamat_kerja || '';
+    const pengalamanKerja = data.pengalaman_kerja || '';
     const kemahiran = data.kemahiran || '';
     
     return `
@@ -824,7 +824,7 @@ export class KIRProfile {
           <div class="form-grid">
             <div class="form-group">
               <label for="status_pekerjaan">Status Pekerjaan</label>
-              <select id="status_pekerjaan" name="status_pekerjaan">
+        <select id="status_pekerjaan" name="status_pekerjaan">
                 <option value="">Pilih Status</option>
                 <option value="Bekerja" ${statusPekerjaan === 'Bekerja' ? 'selected' : ''}>Bekerja</option>
                 <option value="Tidak Bekerja" ${statusPekerjaan === 'Tidak Bekerja' ? 'selected' : ''}>Tidak Bekerja</option>
@@ -835,7 +835,7 @@ export class KIRProfile {
             
             <div class="form-group" id="jenis_pekerjaan_group">
               <label for="jenis_pekerjaan">Jenis Pekerjaan</label>
-              <input type="text" id="jenis_pekerjaan" name="jenis_pekerjaan" value="${jenisPekerjaan}">
+        <input type="text" id="jenis_pekerjaan" name="jenis_pekerjaan" value="${jenisPekerjaan}">
             </div>
             
             <div class="form-group" id="nama_majikan_group">
@@ -845,12 +845,12 @@ export class KIRProfile {
             
             <div class="form-group" id="gaji_bulanan_group">
               <label for="gaji_bulanan">Gaji Bulanan (RM)</label>
-              <input type="number" id="gaji_bulanan" name="gaji_bulanan" value="${gajiBulanan}" step="0.01" min="0">
+        <input type="number" id="gaji_bulanan" name="gaji_bulanan" value="${gajiBulanan}" step="0.01" min="0">
             </div>
             
             <div class="form-group" id="alamat_kerja_group">
               <label for="alamat_kerja">Alamat Kerja</label>
-              <textarea id="alamat_kerja" name="alamat_kerja" rows="3">${alamatKerja}</textarea>
+        <textarea id="alamat_kerja" name="alamat_kerja" rows="3">${alamatKerja}</textarea>
             </div>
             
             <div class="form-group">
@@ -1046,7 +1046,7 @@ export class KIRProfile {
     const kumpulanDarah = data.kumpulan_darah || data.blood_type || '';
     const penyakitKronik = data.penyakit_kronik || data.chronic_diseases || [];
     const ringkasanKesihatan = data.ringkasan_kesihatan || data.health_summary || '';
-    const catatanKesihatan = data.catatan_kesihatan || data.catatan || data.notes || '';
+    const catatanKesihatan = data.catatan_kesihatan || '';
     
     console.log('Kesihatan data:', data);
     console.log('Processed values:', { kumpulanDarah, penyakitKronik, ringkasanKesihatan, catatanKesihatan });
